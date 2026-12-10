@@ -11,5 +11,5 @@ object Config {
      * For a physical phone on the same Wi-Fi, replace with your laptop's LAN IP, e.g.:
      * `const val BASE_URL = "http://192.168.1.42:3000"`
      */
-    const val BASE_URL = "http://192.168.23.122:3000"
+    const val BASE_URL = "http://192.168.29.35:3000"
 }

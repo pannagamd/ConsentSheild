@@ -1,0 +1,32 @@
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.padSm {
+  padding: var(--space-4);
+}
+
+.padMd {
+  padding: var(--space-5);
+}
+
+.padLg {
+  padding: var(--space-6);
+}
+
+.subtle {
+  background-color: var(--bg-subtle);
+}
+
+.verified {
+  border-color: var(--accent-verify-border);
+  background-color: var(--accent-verify-bg);
+}
+
+.warn {
+  border-color: var(--accent-warn-border);
+  background-color: var(--accent-warn-bg);
+}

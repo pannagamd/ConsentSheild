@@ -11,3 +11,16 @@ out/
 # OS & editor
 .DS_Store
 Thumbs.db
+
+# Android / Gradle
+.gradle/
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+.idea/
+*.apk
+*.ap_
+*.aab

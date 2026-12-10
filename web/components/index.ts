@@ -1,3 +1,6 @@
+export { BeforeAfterSlider } from "./BeforeAfterSlider";
+export type { BeforeAfterSliderProps } from "./BeforeAfterSlider";
+
 export { Button } from "./Button";
 export type { ButtonProps, ButtonVariant } from "./Button";
 

@@ -1,0 +1,240 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.lead {
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  max-width: 38rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.specimen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.specimenHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.specimenTitle {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.specimenRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.meterBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.meterLabelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.meterRole {
+  color: var(--ink-secondary);
+}
+
+.meterValue {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.meterTrack {
+  height: 0.5rem;
+  width: 100%;
+  background-color: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.meterFillOriginal {
+  height: 100%;
+  width: 98%;
+  background-color: var(--ink-primary);
+}
+
+.meterFillCloaked {
+  height: 100%;
+  width: 42%;
+  background-color: var(--accent-warn);
+}
+
+.recordTable {
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.recordRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.recordRow dt {
+  color: var(--ink-secondary);
+}
+
+.recordRow dd {
+  margin: 0;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 42rem;
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-5) 0;
+  border-right: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+
+.step:nth-child(2),
+.step:nth-child(3) {
+  padding-left: var(--space-5);
+}
+
+.step:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.stepNumber {
+  font-size: var(--text-xs);
+  color: var(--accent-verify);
+  font-weight: 500;
+}
+
+.stepTitle {
+  font-family: var(--font-display-stack);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.stepBody {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.limitsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.limitsTitle {
+  font-family: var(--font-display-stack);
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.limitsList {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--ink-secondary);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .stepsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .step,
+  .step:nth-child(2),
+  .step:nth-child(3) {
+    padding: var(--space-5) 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .step:last-child {
+    border-bottom: none;
+  }
+
+  .limitsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+}

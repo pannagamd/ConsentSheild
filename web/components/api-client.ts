@@ -58,9 +58,11 @@ function isBackendUnavailableStatus(status: number): boolean {
 function createTimedSignal(
   timeoutMs: number,
   externalSignal?: AbortSignal
-): { signal: AbortSignal; cleanup: () => void } {
+): { signal: AbortSignal; didTimeout: () => boolean; cleanup: () => void } {
   const controller = new AbortController();
+  let timedOut = false;
   const timer = setTimeout(() => {
+    timedOut = true;
     controller.abort(new Error("Request timed out while waiting for server."));
   }, timeoutMs);
 
@@ -78,6 +80,7 @@ function createTimedSignal(
 
   return {
     signal: controller.signal,
+    didTimeout: () => timedOut,
     cleanup: () => {
       clearTimeout(timer);
       externalSignal?.removeEventListener("abort", onExternalAbort);
@@ -235,7 +238,7 @@ export async function cloakImage(
   const formData = new FormData();
   formData.append("image", file);
 
-  const { signal, cleanup } = createTimedSignal(
+  const { signal, didTimeout, cleanup } = createTimedSignal(
     DEFAULT_CLOAK_TIMEOUT_MS,
     externalSignal
   );
@@ -273,6 +276,12 @@ export async function cloakImage(
     if (externalSignal?.aborted) {
       throw error;
     }
+    if (didTimeout()) {
+      throw new ApiError(
+        "Cloaking request timed out while waiting for the server.",
+        504
+      );
+    }
     if (error instanceof TypeError) {
       return await buildMockCloakResponse(file);
     }
@@ -293,7 +302,7 @@ export async function registerConsent(
   hash: string,
   externalSignal?: AbortSignal
 ): Promise<RegisterResponse> {
-  const { signal, cleanup } = createTimedSignal(
+  const { signal, didTimeout, cleanup } = createTimedSignal(
     DEFAULT_REQUEST_TIMEOUT_MS,
     externalSignal
   );
@@ -325,6 +334,12 @@ export async function registerConsent(
     if (externalSignal?.aborted) {
       throw error;
     }
+    if (didTimeout()) {
+      throw new ApiError(
+        "Registration request timed out while waiting for the server.",
+        504
+      );
+    }
     if (error instanceof TypeError) {
       return buildMockRegisterResponse(hash);
     }
@@ -348,7 +363,7 @@ export async function verifyImage(
   const formData = new FormData();
   formData.append("image", file);
 
-  const { signal, cleanup } = createTimedSignal(
+  const { signal, didTimeout, cleanup } = createTimedSignal(
     DEFAULT_REQUEST_TIMEOUT_MS,
     externalSignal
   );
@@ -378,6 +393,12 @@ export async function verifyImage(
   } catch (error) {
     if (externalSignal?.aborted) {
       throw error;
+    }
+    if (didTimeout()) {
+      throw new ApiError(
+        "Verification request timed out while waiting for the server.",
+        504
+      );
     }
     if (error instanceof TypeError) {
       return await buildMockVerifyResponse(file);

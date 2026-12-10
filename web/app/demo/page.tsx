@@ -27,7 +27,7 @@ interface DemoSample {
 const DEMO_SAMPLES: readonly DemoSample[] = [
   {
     id: "sample-1",
-    title: "Sample 1: Golden retriever",
+    title: "1. Golden retriever",
     filename: "sample-1.jpg",
     originalPath: "/samples/sample-1.jpg",
     cloakedPath: "/samples/sample-1.jpg",
@@ -36,7 +36,7 @@ const DEMO_SAMPLES: readonly DemoSample[] = [
   },
   {
     id: "sample-2",
-    title: "Sample 2: Tabby cat",
+    title: "2. Tabby cat",
     filename: "sample-2.jpg",
     originalPath: "/samples/sample-2.jpg",
     cloakedPath: "/samples/sample-2.jpg",
@@ -45,7 +45,7 @@ const DEMO_SAMPLES: readonly DemoSample[] = [
   },
   {
     id: "sample-3",
-    title: "Sample 3: Portrait",
+    title: "3. Portrait",
     filename: "sample-3.jpg",
     originalPath: "/samples/sample-3.jpg",
     cloakedPath: "/samples/sample-3.jpg",

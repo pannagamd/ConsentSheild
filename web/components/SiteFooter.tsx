@@ -6,8 +6,8 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <p>
-          ConsentShield proof of concept — FGSM perturbation on ResNet-18 paired
-          with SHA-256 on-chain consent records.
+          ConsentShield proof of concept. FGSM perturbation on ResNet-18 with
+          SHA-256 on-chain consent records.
         </p>
         <div className={styles.links}>
           <Link href="/protect" className={styles.link}>

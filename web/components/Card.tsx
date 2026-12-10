@@ -1,14 +1,13 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import styles from "./Card.module.css";
 
 export type CardTone = "surface" | "subtle" | "verified" | "warn";
 export type CardPadding = "sm" | "md" | "lg";
 
-export interface CardProps {
+export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   tone?: CardTone;
   padding?: CardPadding;
-  className?: string;
 }
 
 export function Card({
@@ -16,6 +15,7 @@ export function Card({
   tone = "surface",
   padding = "md",
   className = "",
+  ...rest
 }: CardProps) {
   const padClass =
     padding === "sm"
@@ -31,6 +31,7 @@ export function Card({
       className={[styles.card, padClass, toneClass, className]
         .filter(Boolean)
         .join(" ")}
+      {...rest}
     >
       {children}
     </div>

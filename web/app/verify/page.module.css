@@ -1,0 +1,121 @@
+.page {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.subtitle {
+  font-size: var(--text-base);
+  color: var(--ink-secondary);
+}
+
+.lookupPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.verdictHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.verdictTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.sealIconVerified {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--accent-verify);
+  flex-shrink: 0;
+}
+
+.sealIconMissing {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--accent-warn);
+  flex-shrink: 0;
+}
+
+.verdictHeading {
+  font-family: var(--font-display-stack);
+  font-size: var(--text-xl);
+  font-weight: 500;
+}
+
+.badgeGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.verdictBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.recordGrid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--accent-verify-border);
+  border-radius: var(--radius-md);
+}
+
+.recordItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.recordItem dt {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.recordItem dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+
+.note {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.nextActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

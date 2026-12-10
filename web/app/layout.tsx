@@ -42,8 +42,13 @@ export default function RootLayout({
       className={`${newsreader.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="app-shell">
+        <a href="#main-content" className="skipLink">
+          Skip to main content
+        </a>
         <SiteHeader />
-        <main className="app-main">{children}</main>
+        <main id="main-content" className="app-main">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

@@ -136,7 +136,7 @@ export default function DemoPage() {
 
         <div
           className={styles.sampleTabs}
-          role="tablist"
+          role="group"
           aria-label="Demo samples"
         >
           {DEMO_SAMPLES.map((sample) => {
@@ -145,8 +145,7 @@ export default function DemoPage() {
               <button
                 key={sample.id}
                 type="button"
-                role="tab"
-                aria-selected={isSelected}
+                aria-pressed={isSelected}
                 className={`${styles.sampleTab} ${
                   isSelected ? styles.sampleTabActive : ""
                 }`}
@@ -271,7 +270,7 @@ export default function DemoPage() {
             </div>
 
             {cloakError ? (
-              <div style={{ marginTop: "var(--space-4)" }}>
+              <div className={styles.errorWrap}>
                 <ErrorMessage
                   title="Could not cloak sample"
                   message={cloakError}

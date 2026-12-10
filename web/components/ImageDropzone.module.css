@@ -33,6 +33,12 @@
   background-color: var(--bg-subtle);
 }
 
+.dropzone:has(.input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  background-color: var(--bg-subtle);
+}
+
 .dropzoneActive {
   background-color: var(--accent-verify-bg);
   border-color: var(--accent-verify);

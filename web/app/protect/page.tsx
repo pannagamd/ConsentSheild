@@ -286,7 +286,7 @@ export default function ProtectPage() {
                     <a
                       href={cloakResult.imageUrl}
                       download={deriveCloakedFilename(file?.name)}
-                      className={styles.sectionTitle}
+                      className={styles.downloadLink}
                     >
                       Download lossless PNG
                     </a>

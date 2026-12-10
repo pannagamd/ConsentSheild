@@ -7,7 +7,7 @@
 
   --ink-primary: #161816;
   --ink-secondary: #4B504B;
-  --ink-muted: #656A64;
+  --ink-muted: #555A54;
   --ink-inverse: #FFFFFF;
 
   --border-hairline: #D5D2C8;
@@ -161,6 +161,24 @@ select {
 .mono {
   font-family: var(--font-mono-stack);
   font-variant-numeric: tabular-nums;
+}
+
+.skipLink {
+  position: absolute;
+  left: var(--space-4);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--ink-primary);
+  color: var(--ink-inverse);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skipLink:focus {
+  top: var(--space-4);
 }
 
 .sr-only {

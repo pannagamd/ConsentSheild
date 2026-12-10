@@ -121,6 +121,18 @@
   color: var(--ink-primary);
 }
 
+.downloadLink {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent-verify);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.downloadLink:hover {
+  color: var(--accent-verify-hover);
+}
+
 .predictions {
   display: flex;
   flex-direction: column;
@@ -144,11 +156,14 @@
 
 .predictionLabel {
   color: var(--ink-secondary);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .predictionScore {
   color: var(--ink-primary);
   font-weight: 500;
+  overflow-wrap: break-word;
 }
 
 .barTrack {

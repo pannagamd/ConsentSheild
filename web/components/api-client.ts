@@ -1,3 +1,14 @@
+import {
+  WalletError,
+  connectWallet,
+  ensureChain,
+  getBlockTimestamp,
+  normalizeChainIdHex,
+  sendTransaction,
+  waitForReceipt,
+  type UnsignedTransaction,
+} from "./wallet";
+
 export interface ModelPrediction {
   label: string;
   confidence: number;
@@ -298,6 +309,39 @@ export async function cloakImage(
   }
 }
 
+interface RawRegisterApiResponse {
+  hash?: string;
+  chainId?: string | number;
+  tx?: Partial<UnsignedTransaction>;
+  transaction?: Partial<UnsignedTransaction>;
+  to?: string;
+  data?: string;
+  value?: string;
+  gas?: string;
+}
+
+function extractUnsignedTransaction(
+  payload: RawRegisterApiResponse
+): UnsignedTransaction {
+  const candidate = payload.tx ?? payload.transaction ?? payload;
+  const to = candidate?.to;
+  const data = candidate?.data;
+
+  if (typeof to !== "string" || !to || typeof data !== "string" || !data) {
+    throw new ApiError(
+      "Server returned an invalid unsigned transaction payload.",
+      502
+    );
+  }
+
+  return {
+    to,
+    data,
+    ...(typeof candidate.value === "string" ? { value: candidate.value } : {}),
+    ...(typeof candidate.gas === "string" ? { gas: candidate.gas } : {}),
+  };
+}
+
 export async function registerConsent(
   hash: string,
   externalSignal?: AbortSignal
@@ -307,6 +351,7 @@ export async function registerConsent(
     externalSignal
   );
 
+  let payload: RawRegisterApiResponse;
   try {
     const response = await fetch("/api/register", {
       method: "POST",
@@ -323,13 +368,7 @@ export async function registerConsent(
       throw new ApiError(await readErrorMessage(response), response.status);
     }
 
-    const data = (await response.json()) as RegisterResponse;
-    return {
-      txHash: String(data.txHash ?? ""),
-      owner: String(data.owner ?? ""),
-      timestamp: data.timestamp ?? Math.floor(Date.now() / 1000),
-      isMock: false,
-    };
+    payload = (await response.json()) as RawRegisterApiResponse;
   } catch (error) {
     if (externalSignal?.aborted) {
       throw error;
@@ -349,11 +388,27 @@ export async function registerConsent(
     throw new ApiError(
       error instanceof Error
         ? error.message
-        : "Failed to register consent on-chain."
+        : "Failed to prepare consent registration transaction."
     );
   } finally {
     cleanup();
   }
+
+  const unsignedTx = extractUnsignedTransaction(payload);
+  const chainIdHex = normalizeChainIdHex(payload.chainId ?? "0x7a69");
+
+  const owner = await connectWallet();
+  await ensureChain(chainIdHex);
+  const txHash = await sendTransaction(unsignedTx, owner);
+  const receipt = await waitForReceipt(txHash, externalSignal);
+  const timestamp = await getBlockTimestamp(receipt.blockNumber);
+
+  return {
+    txHash,
+    owner,
+    timestamp,
+    isMock: false,
+  };
 }
 
 export async function verifyImage(

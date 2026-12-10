@@ -8,6 +8,7 @@ import {
   ImageDropzone,
   Spinner,
   StatusBadge,
+  WalletError,
   cloakImage,
   registerConsent,
   type CloakResponse,
@@ -37,7 +38,10 @@ export default function ProtectPage() {
   const [activeStep, setActiveStep] = useState(0);
 
   const [registerStatus, setRegisterStatus] = useState<RegisterStatus>("idle");
-  const [registerError, setRegisterError] = useState<string | null>(null);
+  const [registerError, setRegisterError] = useState<{
+    title: string;
+    message: string;
+  } | null>(null);
   const [receipt, setReceipt] = useState<RegisterResponse | null>(null);
   const [copiedHash, setCopiedHash] = useState(false);
 
@@ -137,11 +141,28 @@ export default function ProtectPage() {
       setReceipt(result);
       setRegisterStatus("registered");
     } catch (error) {
-      setRegisterError(
-        error instanceof Error
-          ? error.message
-          : "Unable to register consent record on-chain."
-      );
+      if (error instanceof WalletError) {
+        const titleMap: Record<WalletError["code"], string> = {
+          NO_WALLET: "No wallet installed",
+          USER_REJECTED: "Wallet request rejected",
+          WRONG_CHAIN: "Wrong network selected",
+          TX_FAILED: "Transaction failed",
+          TIMEOUT: "Confirmation timed out",
+          PROVIDER_ERROR: "Wallet error",
+        };
+        setRegisterError({
+          title: titleMap[error.code],
+          message: error.message,
+        });
+      } else {
+        setRegisterError({
+          title: "Registration failed",
+          message:
+            error instanceof Error
+              ? error.message
+              : "Unable to register consent record on-chain.",
+        });
+      }
       setRegisterStatus("error");
     }
   };
@@ -332,8 +353,8 @@ export default function ProtectPage() {
                   </Button>
                   {registerStatus === "error" && registerError ? (
                     <ErrorMessage
-                      title="Registration failed"
-                      message={registerError}
+                      title={registerError.title}
+                      message={registerError.message}
                       onRetry={handleRegister}
                     />
                   ) : null}

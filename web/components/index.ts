@@ -34,3 +34,18 @@ export type {
   RegisterResponse,
   VerifyResponse,
 } from "./api-client";
+
+export {
+  WalletError,
+  connectWallet,
+  ensureChain,
+  getBlockTimestamp,
+  getProvider,
+  sendTransaction,
+  waitForReceipt,
+} from "./wallet";
+export type {
+  TransactionReceipt,
+  UnsignedTransaction,
+  WalletErrorCode,
+} from "./wallet";

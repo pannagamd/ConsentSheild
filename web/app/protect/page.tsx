@@ -351,6 +351,12 @@ export default function ProtectPage() {
                         ? "Registering on-chain"
                         : "Register consent"}
                   </Button>
+                  {registerStatus === "registering" ? (
+                    <p className={styles.registerHint} aria-live="polite">
+                      Approve the network switch and transaction signature in
+                      your browser wallet, then wait for confirmation.
+                    </p>
+                  ) : null}
                   {registerStatus === "error" && registerError ? (
                     <ErrorMessage
                       title={registerError.title}

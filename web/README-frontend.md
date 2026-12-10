@@ -39,14 +39,15 @@ Open `http://localhost:3000`.
 - `ImageDropzone.tsx`: Drag-and-drop + file picker with image validation, preview frame, and `:focus-visible` keyboard ring.
 - `BeforeAfterSlider.tsx`: Clipped pixel comparison slider with range keyboard support and missing-sample fallback rendering.
 - `api-client.ts`: Typed client for `/api/cloak`, `/api/register`, and `/api/verify`, plus `ApiError` and mock fallback handling.
+- `wallet.ts`: Raw EIP-1193 (`window.ethereum`) helpers (`connectWallet`, `ensureChain` for Ganache `0x7a69` / `31337` at `http://127.0.0.1:8545`, `sendTransaction`, `waitForReceipt`, `getBlockTimestamp`) and typed `WalletError` handling.
 - `format.ts`: Confidence percentage, timestamp (`number | string`), and cloaked PNG filename formatters.
 
 ## Notes for Backend Integration (Person A)
 
 1. **API Contract:**
-   - `POST /api/cloak` (`multipart/form-data`, field `"image"`) -> `{ original: { label, confidence }, cloaked: { label, confidence }, imageUrl, hash }`
-   - `POST /api/register` (`application/json`, `{ hash }`) -> `{ txHash, owner, timestamp }`
-   - `POST /api/verify` (`multipart/form-data`, field `"image"`) -> `{ registered, owner, timestamp }`
+   - `POST /api/cloak` (`multipart/form-data`, field `"image"`) -> `{ image` (or `imageUrl`), `before` (or `original`): `{ label, confidence }`, `after` (or `cloaked`): `{ label, confidence }`, `hash }`
+   - `POST /api/register` (`application/json`, `{ hash }`) -> `{ hash, chainId, tx: { to, data } }` (unsigned transaction signed & sent by the user's browser wallet)
+   - `POST /api/verify` (`multipart/form-data`, field `"image"`) -> `{ hash, registered, owner, timestamp }`
 2. **Automatic Mock Fallback:** While `web/app/api/*` routes return `404`/`405`/`502`/`503` (or cannot be reached), `api-client.ts` falls back to clearly labelled simulated responses (`Simulated response (backend offline)`). As soon as real Next.js API routes are placed in `web/app/api/**`, the frontend switches to real responses automatically with zero edits required.
 3. **Sample Images for `/demo`:** Add `sample-1.jpg`, `sample-2.jpg`, and `sample-3.jpg` under `web/public/samples/`. If any file is missing, `/demo` renders a labeled specimen fallback in the slider without crashing.
 4. **Confidence & Timestamps:** Confidences in `0..1` (or `0..100`) and timestamps as Unix seconds, Unix milliseconds, or ISO strings are normalized automatically.

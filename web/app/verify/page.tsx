@@ -159,6 +159,12 @@ export default function VerifyPage() {
               </p>
 
               <dl className={styles.recordGrid}>
+                {result.hash ? (
+                  <div className={styles.recordItem}>
+                    <dt>Image SHA-256</dt>
+                    <dd className="mono">{result.hash}</dd>
+                  </div>
+                ) : null}
                 <div className={styles.recordItem}>
                   <dt>Registered owner</dt>
                   <dd className="mono">{result.owner ?? "Unavailable"}</dd>

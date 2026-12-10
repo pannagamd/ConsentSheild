@@ -30,6 +30,7 @@ export interface RegisterResponse {
 }
 
 export interface VerifyResponse {
+  hash?: string;
   registered: boolean;
   owner: string | null;
   timestamp: number | string | null;
@@ -235,11 +236,22 @@ async function buildMockVerifyResponse(file: File): Promise<VerifyResponse> {
   }
 
   return {
+    hash,
     registered: false,
     owner: null,
     timestamp: null,
     isMock: true,
   };
+}
+
+interface RawCloakApiResponse {
+  original?: Partial<ModelPrediction>;
+  before?: Partial<ModelPrediction>;
+  cloaked?: Partial<ModelPrediction>;
+  after?: Partial<ModelPrediction>;
+  imageUrl?: string;
+  image?: string;
+  hash?: string;
 }
 
 export async function cloakImage(
@@ -269,17 +281,19 @@ export async function cloakImage(
       throw new ApiError(await readErrorMessage(response), response.status);
     }
 
-    const data = (await response.json()) as CloakResponse;
+    const data = (await response.json()) as RawCloakApiResponse;
+    const beforePred = data.original ?? data.before;
+    const afterPred = data.cloaked ?? data.after;
     return {
       original: {
-        label: String(data.original?.label ?? "unknown"),
-        confidence: clampConfidence(data.original?.confidence),
+        label: String(beforePred?.label ?? "unknown"),
+        confidence: clampConfidence(beforePred?.confidence),
       },
       cloaked: {
-        label: String(data.cloaked?.label ?? "unknown"),
-        confidence: clampConfidence(data.cloaked?.confidence),
+        label: String(afterPred?.label ?? "unknown"),
+        confidence: clampConfidence(afterPred?.confidence),
       },
-      imageUrl: String(data.imageUrl ?? ""),
+      imageUrl: String(data.imageUrl ?? data.image ?? ""),
       hash: String(data.hash ?? ""),
       isMock: false,
     };
@@ -440,6 +454,7 @@ export async function verifyImage(
 
     const data = (await response.json()) as VerifyResponse;
     return {
+      ...(typeof data.hash === "string" && data.hash ? { hash: data.hash } : {}),
       registered: Boolean(data.registered),
       owner: data.owner ?? null,
       timestamp: data.timestamp ?? null,
